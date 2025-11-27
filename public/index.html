@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste de Courses Partagée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Colonne de gauche pour les listes -->
+        <div class="lists-panel">
+            <h2>Mes Listes</h2>
+            <form id="list-form">
+                <input type="text" id="list-input" placeholder="Nouvelle liste..." autocomplete="off">
+                <button type="submit"><i class="fas fa-plus"></i></button>
+            </form>
+            <ul id="lists-list">
+                <!-- Les listes de courses apparaîtront ici -->
+            </ul>
+        </div>
+
+        <!-- Colonne de droite pour les articles -->
+        <div class="items-panel">
+            <div class="items-header">
+                <h1 id="current-list-name">Sélectionnez une liste</h1>
+                <button id="ai-recipes-btn"><i class="fas fa-lightbulb"></i> Recettes</button>
+            </div>
+            <form id="item-form">
+                <input type="text" id="item-input" placeholder="Ajouter un article..." autocomplete="off">
+                <button type="submit"><i class="fas fa-cart-plus"></i></button>
+            </form>
+            <ul id="shopping-list">
+                <!-- Les articles de la liste sélectionnée apparaîtront ici -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

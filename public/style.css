@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #6a5acd; /* Un violet moderne (SlateBlue) */
+    --primary-hover: #5a4bbf;
+    --secondary-color: #f0f0f0;
+    --background-color: #f7f8fc;
+    --text-color: #34495e;
+    --white-color: #ffffff;
+    --danger-color: #e74c3c;
+    --danger-hover: #c0392b;
+    --success-color: #20c997;
+    --success-hover: #1baa80;
+    --border-color: #e1e4e8;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+/* --- Colonne de gauche --- */
+.lists-panel {
+    width: 320px;
+    background: var(--white-color);
+    border-right: 1px solid var(--border-color);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lists-panel h2 {
+    margin-top: 0;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+#list-form {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+/* --- Colonne de droite --- */
+.items-panel {
+    flex: 1;
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+}
+
+.items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+#current-list-name {
+    margin: 0;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+#item-form {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+button {
+    padding: 0.8rem 1.5rem;
+    width: 60px; /* Largeur fixe pour les boutons avec icône seule */
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s;
+}
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+#ai-recipes-btn {
+    background-color: var(--success-color);
+    border-radius: 8px;
+}
+#ai-recipes-btn:hover {
+    background-color: var(--success-hover);
+}
+
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+}
+
+#lists-list li {
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+#lists-list li:hover {
+    background-color: var(--secondary-color);
+}
+#lists-list li.active {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-weight: 600;
+}
+
+.delete-btn {
+    background: var(--danger-color);
+    border: none;
+    color: var(--white-color);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    padding: 0;
+    opacity: 0.8;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+.delete-btn:hover {
+    background: var(--danger-hover);
+    opacity: 1;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#shopping-list li {
+    background: var(--white-color);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: background-color 0.2s, text-decoration 0.2s, transform 0.2s;
+    word-break: break-word;
+    animation: fadeIn 0.3s ease-out;
+}
+
+#shopping-list li:hover {
+    transform: scale(1.02);
+}
+
+#shopping-list li:hover {
+    background-color: #fff0f0;
+    text-decoration: line-through;
+    color: var(--danger-color);
+}
